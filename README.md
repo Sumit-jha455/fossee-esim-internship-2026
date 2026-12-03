@@ -56,6 +56,10 @@ Areas explored include:
 - Co-simulation dependency checks.
 - HDL parsing and port extraction.
 - Process lifecycle management.
+- Frontend theme-transition test isolation.
+- Ngspice QProcess lifecycle and cleanup.
+- Subcircuit Upload regression coverage.
+- Project creation and multi-anchor project resolution.
 - Cross-platform automated testing.
 
 ---
@@ -95,7 +99,29 @@ fossee-esim-internship-2026/
 │   ├── day-44-hdl-structure-and-port-parsing.md
 │   ├── day-45-toolchaincheck-windows-test-fixtures.md
 │   ├── day-46-maker-suite-and-process-lifecycle-validation.md
-│   └── day-47-final-review-and-documentation-plan.md
+│   ├── day-47-final-review-and-documentation-plan.md
+│   ├── day-48-converter-module-exploration.md
+│   ├── day-49-converter-integrity-testing.md
+│   ├── day-50-ltspice-parser-investigation.md
+│   ├── day-51-ltspice-parser-fix-and-regression-testing.md
+│   ├── day-52-frontend-theme-transition-investigation.md
+│   ├── day-53-frontend-full-suite-diagnostic-logging.md
+│   ├── day-54-frontend-results-reconciliation-and-isolation.md
+│   ├── day-55-frontend-titlebar-test-isolation-fix.md
+│   ├── day-56-frontend-regression-verification.md
+│   ├── day-57-ngspice-simulation-module-integrity-audit.md
+│   ├── day-58-ngspice-windows-compatibility-testing.md
+│   ├── day-59-ngspice-cosimulation-integration-verification.md
+│   ├── day-60-ngspice-process-lifecycle-regression-tests.md
+│   ├── day-61-ngspice-process-registration-order-fix.md
+│   ├── day-62-ngspice-lifecycle-regression-verification.md
+│   ├── day-63-ngspice-complete-regression-suite.md
+│   ├── day-64-subcircuit-module-regression-testing.md
+│   ├── day-65-subcircuit-upload-regression-tests.md
+│   ├── day-66-subcircuit-complete-regression-suite.md
+│   ├── day-67-project-management-module-integrity-testing.md
+│   ├── day-68-project-management-regression-test-implementation.md
+│   └── day-69-project-management-defect-investigation-and-findings.md
 │
 ├── eSim/
 │   └── eSim source code and development workspace
@@ -256,6 +282,72 @@ The `hdlparse` compatibility workaround was applied only to the local virtual en
 
 ---
 
+## Module Integrity and Regression Testing — Days 52–69
+
+After the converter work, testing continued across the frontend, Ngspice Simulation, Subcircuit, and Project Management modules.
+
+### Frontend Theme-Transition Tests — Days 52–56
+
+- Investigated order-dependent theme-transition failures and reconciled the full-suite report against the captured terminal log.
+- Applied a test-only isolation correction in `src/frontEnd/tests/test_theme_transition.py`, limiting the fade-start assertion to the fixture window. No frontend production code was changed.
+- Verified the focused theme-transition tests and complete frontend suite.
+
+| Test Suite | Result |
+|---|---:|
+| Theme-transition tests | 17 passed |
+| Complete frontend suite | 294 collected; 272 passed, 22 skipped, 0 failed |
+
+The focused selection is part of the complete-suite result and is not added to it.
+
+### Ngspice Simulation — Days 57–63
+
+- Audited Windows executable and path handling, QProcess startup and termination, simulation completion, console output, and process cleanup.
+- Added `src/ngspiceSimulation/tests/test_ngspice_process_lifecycle.py`.
+- Fixed a process-registration ordering defect in `src/ngspiceSimulation/NgspiceWidget.py`: registration now occurs immediately before `QProcess.start()`, preserving PID capture and membership checks.
+- Verified the focused lifecycle tests and related regression selections.
+
+| Test Suite | Result |
+|---|---:|
+| Complete Ngspice Simulation module | 98 passed |
+| Configuration and process lifecycle | 18 passed |
+| Co-simulation integration | 9 passed |
+| Focused process-lifecycle regression tests | 9 passed |
+
+These related selections may overlap; their results are not added into a separate total.
+
+### Subcircuit Module — Days 64–66
+
+- Audited module paths, schematic and netlist workflows, and Windows compatibility.
+- Added `src/subcircuit/tests/test_upload_sub.py` to cover validation, cancellation, duplicate destinations, copy/permission errors, spaced paths, and preservation of existing library files.
+- No Subcircuit production code or existing test files were changed.
+
+| Test Suite | Result |
+|---|---:|
+| Existing Subcircuit tests | 79 passed |
+| New Upload regression tests | 14 passed |
+| Complete Subcircuit suite | 93 passed, 0 failed |
+
+The complete-suite result includes the Upload tests.
+
+### Project Management — Days 67–69
+
+- Audited project creation/opening, path and anchor resolution, validation, caches, registry persistence, and process handling.
+- The existing baseline passed: 35 tests; the 12-test process-lifecycle/termination selection is included in that baseline.
+- Added `src/projManagement/tests/test_project_management_regressions.py`. Its three tests produced 1 pass and 2 failures that reproduce defects; no production fix has been applied.
+
+**Confirmed defects awaiting approval:**
+
+1. If another process creates a project destination after validation but before `os.mkdir()`, the exception handler can remove that other process’s directory and contents.
+2. When multiple `.proj` anchors exist and the second is selected, `main_schematic()` can resolve the first anchor’s schematic instead.
+
+The isolated corrupt-model-cache regression passed. The existing corrupt-cache test’s Windows home isolation was found to target a different path under the repository-wide fixture; the new test verifies the exact isolated cache path.
+
+### Date Note
+
+The entries use the supplied Day 52–69 date mapping. However, the available frontend diagnostic log and current working-tree timestamps for several related artifacts are dated 3 December 2026. The affected daily entries flag this for historical date confirmation.
+
+---
+
 ## 📅 Daily Development Log
 
 Every working day is documented separately to maintain a transparent record of progress.
@@ -359,10 +451,10 @@ Special thanks to my internship mentor and the FOSSEE team for their guidance, f
 | Project | eSim |
 | Major Task | Automation Circuit/Tasks Verification Strategy |
 | Current Focus | Windows Compatibility & Automated Test Reliability |
-| Latest Verified Milestone | Maker test suite: 570 passed, 10 skipped |
+| Latest Verified Milestone | Project Management regression tests: 1 passed; 2 defects reproduced and awaiting approval |
 | Development Status | Ongoing |
 
-**Next Focus:** Continue module-wise integrity testing, review Windows compatibility changes, and document remaining findings based on mentor guidance.
+**Next Focus:** Review the two confirmed Project Management defects and obtain approval before making production changes.
 
 ---
 
