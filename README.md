@@ -121,7 +121,21 @@ fossee-esim-internship-2026/
 │   ├── day-66-subcircuit-complete-regression-suite.md
 │   ├── day-67-project-management-module-integrity-testing.md
 │   ├── day-68-project-management-regression-test-implementation.md
-│   └── day-69-project-management-defect-investigation-and-findings.md
+│   ├── day-69-project-management-defect-investigation-and-findings.md
+│   ├── day-70-project-anchor-schematic-resolution-investigation.md
+│   ├── day-71-project-creation-race-condition-windows-compatibility.md
+│   ├── day-72-project-creation-race-condition-regression-testing.md
+│   ├── day-73-project-management-project-creation-race-condition.md
+│   ├── day-74-project-management-multiple-anchor-schematic-resolution.md
+│   ├── day-75-kicad-to-ngspice-integrity-testing.md
+│   ├── day-76-converter-module-integrity-testing.md
+│   ├── day-77-configuration-module-integrity-testing.md
+│   ├── day-78-windows-packaging-compatibility-integrity-testing.md
+│   ├── day-79-ngspice-to-modelica-integrity-testing.md
+│   ├── day-80-cross-module-integration-and-final-regression-testing.md
+│   ├── day-81-cross-module-regression-stabilization-qt-and-ngspice.md
+│   ├── day-82-full-repository-regression-and-shutdown-crash-investigation.md
+│   └── day-83-final-regression-debugging-test-isolation-and-technical-closure.md
 │
 ├── eSim/
 │   └── eSim source code and development workspace
@@ -184,9 +198,9 @@ fossee-esim-internship-2026/
 - Improved process lifecycle tests using cross-platform Python subprocesses.
 - Added cleanup safeguards for process-based tests.
 
-### Milestone 6 — Maker Test-Suite Validation
+### Milestone 6 — Earlier Maker Test-Suite Validation
 
-**Latest major verified testing milestone:**
+**Verified result at that stage:**
 
 ```text
 Test Suite: src/maker/tests/
@@ -204,7 +218,7 @@ Command used:
 python -m pytest src/maker/tests/ -v --tb=short
 ```
 
-The Maker test suite completed successfully in the Windows environment.
+The Maker test suite completed successfully in the Windows environment at that stage. Later Maker regression results are recorded below.
 
 **Important:** This result applies specifically to `src/maker/tests/`, not the complete eSim repository.
 
@@ -348,6 +362,51 @@ The entries use the supplied Day 52–69 date mapping. However, the available fr
 
 ---
 
+## Cross-Module Integrity and Windows Compatibility — Days 70–83
+
+**Period:** 4–19 December 2026
+
+Following the initial Project Management defect investigation, work continued across conversion, configuration, packaging, simulation, and GUI modules. The focus was on confirmed defects, regression coverage, Windows compatibility, and reporting test limitations without presenting mocked or incomplete checks as external-tool integration.
+
+### Project Management — Days 70–74
+
+- [Day 70](./daily-updates/day-70-project-anchor-schematic-resolution-investigation.md) investigated the mismatch between the selected project and the `.proj` anchor used to resolve its schematic; no fix was claimed that day.
+- [Day 71](./daily-updates/day-71-project-creation-race-condition-windows-compatibility.md) documented the risk of deleting a directory created concurrently during project creation.
+- [Day 72](./daily-updates/day-72-project-creation-race-condition-regression-testing.md) refined race-condition regression scenarios and recorded the previously observed failures.
+- [Day 73](./daily-updates/day-73-project-management-project-creation-race-condition.md) documented ownership-aware rollback, exclusive `.proj` creation, registry restoration, and preservation of concurrent files.
+- [Day 74](./daily-updates/day-74-project-management-multiple-anchor-schematic-resolution.md) recorded selected-project anchor resolution and the combined Project Management regression result.
+
+### Conversion, Configuration, Packaging, and Modelica — Days 75–79
+
+- [Day 75](./daily-updates/day-75-kicad-to-ngspice-integrity-testing.md) recorded KiCad-to-Ngspice coverage for XML-to-SPICE conversion, ground mapping, and pin connectivity. The focused suite reported **109 passed**; real `kicad-cli` export was unavailable and remains unverified.
+- [Day 76](./daily-updates/day-76-converter-module-integrity-testing.md) covered LTspice and PSpice parser workflows, malformed `.sch` project pointers, and upload validation for paths with spaces and actual file extensions. The recorded Converter baseline was **19 passed**. Partial-output cleanup and destination-overwrite behavior were not claimed as fixed.
+- [Day 77](./daily-updates/day-77-configuration-module-integrity-testing.md) documented workspace-probe preservation, atomic project-state writes, and malformed-INI/Unicode handling. No aggregate test count is claimed where the verified results did not provide one.
+- [Day 78](./daily-updates/day-78-windows-packaging-compatibility-integrity-testing.md) documented UTF-8 atomic bootstrap configuration writing and legacy-encoding fallback. **Windows tests: 63 passed.** The installer was not built or launched because packaging utilities were unavailable.
+- [Day 79](./daily-updates/day-79-ngspice-to-modelica-integrity-testing.md) covered project-relative `.lib` and `.sub` resolution, UTF-8 handling, dotted project names, and orphan continuation-line diagnostics. The module reported **7 passed**; actual Modelica compilation and OMEdit validation were not performed.
+
+### Cross-Module Testing and Stabilization — Days 80–83
+
+- [Day 80](./daily-updates/day-80-cross-module-integration-and-final-regression-testing.md) recorded a focused cross-module selection of **554 passed** and an initial full run of **1,290 passed, 11 failed, 32 skipped**.
+- [Day 81](./daily-updates/day-81-cross-module-regression-stabilization-qt-and-ngspice.md) documented QApplication state restoration, bounded theme-transition waits, and Ngspice subprocess diagnostics and environment isolation.
+- [Day 82](./daily-updates/day-82-full-repository-regression-and-shutdown-crash-investigation.md) identified a shared QApplication event-filter leak as a reproducible contributor to a mixed-suite shutdown crash, but not as the complete cause of the full-suite failure.
+- [Day 83](./daily-updates/day-83-final-regression-debugging-test-isolation-and-technical-closure.md) recorded test-only event-filter cleanup and the remaining full-suite shutdown limitation.
+
+### Verified Regression Results
+
+| Test Suite or Validation | Result |
+|---|---:|
+| Project Management regression tests | 41 passed |
+| Subcircuit suite | 93 passed |
+| Ngspice Simulation suite | 98 passed |
+| Frontend suite | 272 passed, 22 skipped |
+| Maker suite | 571 passed, 10 skipped |
+| Windows tests | 63 passed |
+| Final full repository pytest summary | 1,302 passed, 32 skipped |
+
+These are separate suite results and are not additive. **The final full repository run is not a successful process exit:** after pytest printed its summary, Python exited with the Windows access-violation code `0xC0000005` (`-1073741819`). The shutdown crash remains unresolved; the passing pytest summary must not be interpreted as complete full-suite success.
+
+---
+
 ## 📅 Daily Development Log
 
 Every working day is documented separately to maintain a transparent record of progress.
@@ -450,11 +509,11 @@ Special thanks to my internship mentor and the FOSSEE team for their guidance, f
 | Organization | FOSSEE, IIT Bombay |
 | Project | eSim |
 | Major Task | Automation Circuit/Tasks Verification Strategy |
-| Current Focus | Windows Compatibility & Automated Test Reliability |
-| Latest Verified Milestone | Project Management regression tests: 1 passed; 2 defects reproduced and awaiting approval |
+| Current Focus | Cross-Module Integrity, Windows Compatibility & Automated Test Reliability |
+| Latest Verified Milestone | Project Management: 41 passed; full-suite shutdown access violation remains unresolved |
 | Development Status | Ongoing |
 
-**Next Focus:** Review the two confirmed Project Management defects and obtain approval before making production changes.
+**Next Focus:** Continue investigating the unresolved full-suite Python shutdown access violation while preserving the verified module results and documenting external-tool limitations.
 
 ---
 
