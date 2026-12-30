@@ -1,0 +1,31 @@
+# Day 92 – LaTeX Report Conversion and Mentor Review Submission
+
+**Date:** 30-12-2026  
+**Project:** eSim 2.6  
+**Organization:** FOSSEE, IIT Bombay  
+**Major Task:** Automation Circuit/Tasks Verification Strategy
+
+## Objective
+Convert the completed internship report into LaTeX format, verify the compiled document, and share it with the mentor for review.
+
+## Work Completed
+- Created an Overleaf project for the LaTeX version of the internship report.
+- Transferred the report content into the LaTeX project while retaining the chapter structure.
+- Added IIT Bombay and FOSSEE logos to the cover page and corrected the image format for compiler compatibility.
+- Adjusted title-page layout, text casing, logo sizing, and vertical spacing to better match the original Word report.
+- Recompiled the document and reviewed the generated PDF.
+- Shared the LaTeX report PDF with the mentor for review and feedback.
+
+## Findings and Limitations
+The report was submitted to the mentor for review. Further changes depend on the feedback received.
+
+## Outcome
+The LaTeX report was compiled and sent to the mentor for review. Pull-request clarification remained pending separately.
+
+## Files Modified
+
+main.tex; cover_logos.png; LaTeX report media and supporting project files.
+
+## Next Steps
+
+Review mentor feedback and make requested report corrections. Continue the PR process after clarification.
