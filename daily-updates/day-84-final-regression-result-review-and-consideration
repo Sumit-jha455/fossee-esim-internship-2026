@@ -1,0 +1,29 @@
+# Day 84 – Final Regression Results Review and Consolidation
+
+**Date:** 21-12-2026  
+**Project:** eSim 2.6  
+**Organization:** FOSSEE, IIT Bombay  
+**Major Task:** Automation Circuit/Tasks Verification Strategy
+
+## Objective
+Consolidate the available focused and full-suite regression evidence and prepare a clear technical status of the verification work.
+
+## Work Completed
+- Reviewed the recorded results from focused module-wise test runs.
+- Organised evidence by application area, including frontend, Ngspice, Maker/HDL, Windows compatibility, configuration, and cache-related tests.
+- Kept focused-suite results separate to avoid presenting overlapping groups as one combined total.
+- Retained the known full-suite limitation in the technical notes.
+
+## Findings and Limitations
+Focused test results provide evidence for the tested modules, but do not establish that the complete repository test process exits successfully. The previously observed native shutdown access violation remained an open limitation.
+
+## Outcome
+Available regression evidence was consolidated for final technical review and reporting.
+
+## Files Modified
+
+No new source-file modification is recorded.
+
+## Next Steps
+
+Review repository changes and prepare final pull-request audit notes.
