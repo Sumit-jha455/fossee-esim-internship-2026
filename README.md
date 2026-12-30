@@ -391,6 +391,95 @@ Following the initial Project Management defect investigation, work continued ac
 - [Day 82](./daily-updates/day-82-full-repository-regression-and-shutdown-crash-investigation.md) identified a shared QApplication event-filter leak as a reproducible contributor to a mixed-suite shutdown crash, but not as the complete cause of the full-suite failure.
 - [Day 83](./daily-updates/day-83-final-regression-debugging-test-isolation-and-technical-closure.md) recorded test-only event-filter cleanup and the remaining full-suite shutdown limitation.
 
+# FOSSEE eSim Daily Updates – Day 84 to Day 93
+
+### Day 84 – Final Regression Results Review
+
+**Date:** 21 December 2026
+
+- Reviewed and consolidated focused module-wise regression test results.
+- Organised verification evidence for Frontend, Ngspice, Maker/HDL, Windows compatibility, configuration and cache modules.
+- Reviewed the remaining full-suite execution limitation.
+
+### Day 85 – Full-Suite Failure Analysis
+
+**Date:** 22 December 2026
+
+- Reviewed the full-suite test execution results.
+- Investigated the native shutdown access violation observed after the pytest summary.
+- Documented the unresolved issue without introducing speculative fixes.
+
+### Day 86 – Repository Change Review
+
+**Date:** 23 December 2026
+
+- Reviewed modified and newly added repository files.
+- Assessed implementation changes and associated regression tests.
+- Reviewed Windows compatibility, configuration, converter, Frontend and Project Management changes.
+- Prepared the repository change overview for final audit.
+
+### Day 87 – Pull Request Preparation
+
+**Date:** 24 December 2026
+
+- Reviewed the repository contribution guidelines.
+- Examined the current branch and worktree status.
+- Reviewed existing upstream changes to identify possible overlap.
+- Prepared the changes for pull-request review and coordination.
+
+### Day 88 – Internship Report Preparation
+
+**Date:** 25 December 2026
+
+- Started organising the internship work into a formal technical report.
+- Prepared the organisation and project overview.
+- Documented the problem statement, verification challenges and proposed approach.
+
+### Day 89 – Architecture and Testing Methodology Documentation
+
+**Date:** 26 December 2026
+
+- Documented the eSim software architecture and major components.
+- Prepared descriptions of the development and testing tools.
+- Documented the module-wise testing and verification methodology.
+
+### Day 90 – Implementation and Verification Documentation
+
+**Date:** 28 December 2026
+
+- Documented implementation activities and module-wise verification results.
+- Organised test execution screenshots and supporting evidence.
+- Prepared the full-suite limitations and technical findings for the report.
+
+### Day 91 – Conclusion and References
+
+**Date:** 29 December 2026
+
+- Prepared the conclusion and future scope sections.
+- Documented major technical contributions and learning outcomes.
+- Completed the references and bibliography.
+- Reviewed the overall report structure.
+
+### Day 92 – LaTeX Conversion and Mentor Review
+
+**Date:** 30 December 2026
+
+- Converted the internship report into LaTeX using Overleaf.
+- Added IIT Bombay and FOSSEE logos to the title page.
+- Adjusted the title-page layout, formatting and spacing.
+- Compiled and reviewed the generated PDF.
+- Submitted the LaTeX report to the mentor for review.
+
+### Day 93 – Final Documentation and Internship Closure
+
+**Date:** 31 December 2026
+
+- Final documentation review and internship work closure.
+- Review mentor feedback and incorporate requested report corrections, if received.
+- Follow up on the pending pull-request clarification.
+- Update the repository contribution status according to the actual progress.
+
+
 ### Verified Regression Results
 
 | Test Suite or Validation | Result |
