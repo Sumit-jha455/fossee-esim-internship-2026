@@ -1,0 +1,27 @@
+# Day 91 – Conclusion, Future Scope and References Preparation
+
+**Date:** 29-12-2026  
+**Project:** eSim 2.6  
+**Organization:** FOSSEE, IIT Bombay  
+**Major Task:** Automation Circuit/Tasks Verification Strategy
+
+## Objective
+Complete the closing sections of the internship report and organise its supporting references.
+
+## Work Completed
+- Prepared the conclusion summarising internship activities and technical learning.
+- Documented major contributions to eSim verification work.
+- Added limitations and future-scope areas, including cross-platform validation, additional automated coverage, external-tool integration, and investigation of the native shutdown issue.
+- Prepared references and bibliography using relevant project and technology documentation.
+- Reviewed the report structure for a consistent chapter sequence.
+
+## Outcome
+The main report content, conclusion, future scope, and bibliography were prepared for final formatting.
+
+## Files Modified
+
+Internship report working document.
+
+## Next Steps
+
+Convert the report into LaTeX, check the compiled PDF, and submit the draft to the mentor.
