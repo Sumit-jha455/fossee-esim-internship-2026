@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/Internship-FOSSEE%202026-blue?style=for-the-badge" alt="FOSSEE Internship 2026" />
   <img src="https://img.shields.io/badge/Organization-IIT%20Bombay-orange?style=for-the-badge" alt="IIT Bombay" />
   <img src="https://img.shields.io/badge/Project-eSim-success?style=for-the-badge" alt="eSim Project" />
-  <img src="https://img.shields.io/badge/Status-Ongoing-brightgreen?style=for-the-badge" alt="Ongoing Internship" />
+  <img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge" alt="Completed Internship" />
 </p>
 
 <p align="center">
