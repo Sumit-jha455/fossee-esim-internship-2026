@@ -1,0 +1,1 @@
+{"c:\\users\\sumit kumar jha\\downloads\\esim-workspace\\circuitlog_chapter1_decision": ["CircuitLog_Chapter1_Decision.kicad_sch", "CircuitLog_Chapter1_Decision.proj"]}
