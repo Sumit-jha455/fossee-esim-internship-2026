@@ -1,0 +1,30 @@
+# Day 85 – Full-Suite Failure Analysis and Limitation Documentation
+
+**Date:** 22-12-2026  
+**Project:** eSim 2.6  
+**Organization:** FOSSEE, IIT Bombay  
+**Major Task:** Automation Circuit/Tasks Verification Strategy
+
+## Objective
+Review the remaining full-suite test limitation and document the observed behaviour without introducing an unsupported code change.
+
+## Work Completed
+- Reviewed the full-suite test summary and reported test failure.
+- Distinguished the pytest test summary from the operating-system process exit status.
+- Recorded that a native access violation occurred after the pytest summary in the instrumented run.
+- Kept the root cause marked as unresolved because available evidence did not conclusively identify the responsible component.
+- Avoided speculative production-code changes without a controlled, reproducible trigger.
+
+## Findings and Limitations
+The native shutdown issue could not be conclusively attributed to a particular test, module, or external library. The full-suite run therefore cannot be described as a clean successful process execution.
+
+## Outcome
+The remaining full-suite limitation and available evidence were documented for the final audit and internship report.
+
+## Files Modified
+
+No new source-file modification is recorded.
+
+## Next Steps
+
+Complete the final repository review and check contribution requirements.
