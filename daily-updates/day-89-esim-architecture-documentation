@@ -1,0 +1,27 @@
+# Day 89 – eSim Architecture and Testing Methodology Documentation
+
+**Date:** 26-12-2026  
+**Project:** eSim 2.6  
+**Organization:** FOSSEE, IIT Bombay  
+**Major Task:** Automation Circuit/Tasks Verification Strategy
+
+## Objective
+Document the technical environment, eSim architecture, and systematic testing methodology used during the internship.
+
+## Work Completed
+- Prepared report material describing the development and testing tools used.
+- Organised the high-level description of eSim components and their interactions.
+- Documented module-wise verification, integration testing, regression testing, and failure analysis.
+- Recorded the Windows-based development environment and the role of relevant Python and testing tools.
+- Reviewed the report content for consistency with the work performed in the repository.
+
+## Outcome
+The architecture and methodology sections were prepared as part of the technical internship report.
+
+## Files Modified
+
+Internship report working document and supporting report material.
+
+## Next Steps
+
+Document implementation activities, verification evidence, results, and limitations.
