@@ -1,0 +1,30 @@
+# Day 87 – Pull Request Preparation and Contribution-Guideline Review
+
+**Date:** 24-12-2026  
+**Project:** eSim 2.6  
+**Organization:** FOSSEE, IIT Bombay  
+**Major Task:** Automation Circuit/Tasks Verification Strategy
+
+## Objective
+Prepare the repository changes for a properly scoped pull request and review the project's contribution requirements.
+
+## Work Completed
+- Reviewed repository contribution guidance relevant to submitting changes.
+- Examined the current branch and worktree status as part of pull-request preparation.
+- Reviewed the need to associate changes with an appropriate existing issue and keep the proposed contribution clearly documented.
+- Identified an overlap with an existing upstream change concerning the UTF-8 test-helper update and recorded the need for coordination to avoid duplicate work.
+- Kept pull-request submission separate from the completed local audit and preparation activities.
+
+## Findings and Limitations
+The pull request was not treated as submitted or merged. Final submission remained dependent on resolving the outstanding clarification and ensuring that the proposed changes were correctly scoped.
+
+## Outcome
+Pull-request preparation and contribution-guideline review were completed to the extent supported by the available repository information.
+
+## Files Modified
+
+No new source-file modification is recorded.
+
+## Next Steps
+
+Continue technical documentation and prepare the internship report.
